@@ -28,18 +28,11 @@ To implement Elliptic Curve Cryptography (ECC) using Python.
 
 ```
 
-# Elliptic Curve Cryptography (ECC)
-
-# Curve equation: y^2 = x^3 + ax + b (mod p)
-
 p = 17
 a = 2
 b = 2
-
-# Generator point
 G = (5, 1)
 
-# Point addition function
 def point_add(P, Q):
 
   if P is None:
@@ -51,11 +44,9 @@ def point_add(P, Q):
   x1, y1 = P
   x2, y2 = Q
 
-  # Point and its inverse
   if x1 == x2 and (y1 + y2) % p == 0:
       return None
 
-  # Calculate slope
   if P == Q:
       m = ((3*x1*x1 + a) *
            pow(2*y1, -1, p)) % p
@@ -63,13 +54,11 @@ def point_add(P, Q):
       m = ((y2-y1) *
            pow((x2-x1) % p, -1, p)) % p
 
-  # Calculate new point
     x3 = (m*m - x1 - x2) % p
     y3 = (m*(x1-x3) - y1) % p
 
     return (x3, y3)
 
-# Point multiplication function
 def point_multiply(k, P):
 
     result = None
@@ -84,26 +73,22 @@ def point_multiply(k, P):
 
     return result
 
-# ECC Key Generation
 private_key = 7
 public_key = point_multiply(private_key, G)
 
 print("Private Key:", private_key)
 print("Public Key:", public_key)
 
-# Shared secret calculation
 alice_private = 5
 bob_private = 7
 
 alice_public = point_multiply(alice_private, G)
 bob_public = point_multiply(bob_private, G)
-
 alice_shared = point_multiply(alice_private, bob_public)
 bob_shared = point_multiply(bob_private, alice_public)
 
 print("Alice Public Key:", alice_public)
 print("Bob Public Key:", bob_public)
-
 print("Alice Shared Key:", alice_shared)
 print("Bob Shared Key:", bob_shared)
 
